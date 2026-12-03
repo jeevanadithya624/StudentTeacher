@@ -1,2 +1,1 @@
-UPDATE Users SET Dob = '1985-06-15' WHERE Designation = 'Teacher';
-UPDATE Users SET Dob = '2004-03-10' WHERE Designation = 'Student';
+{ "name": "Priya Nair", "dob": "1988-04-12", "designation": "Teacher", "email": "priya@test.com", "password": "teach123" }
