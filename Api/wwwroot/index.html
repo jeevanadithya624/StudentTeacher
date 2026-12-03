@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html ng-app="schoolApp">
+<head>
+    <meta charset="utf-8">
+    <title>School Records</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/controllers.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 760px;
+            margin: 2rem auto;
+        }
+
+        input, select, button {
+            margin: 4px;
+            padding: 6px;
+        }
+
+        .error {
+            color: #b00020;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td, th {
+            border-bottom: 1px solid #ddd;
+            padding: 6px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body ng-controller="AppController as app">
+
+    <!-- AUTH (shown when logged out) -->
+    <div ng-if="!app.isLoggedIn()" ng-controller="AuthController as auth">
+        <h2>Login</h2>
+        <input ng-model="auth.login.email" placeholder="Email">
+        <input type="password" ng-model="auth.login.password" placeholder="Password">
+        <button ng-click="auth.doLogin()">Login</button>
+
+        <h2>Register</h2>
+        <input ng-model="auth.reg.name" placeholder="Name">
+        <input type="date" ng-model="auth.reg.dob">
+        <select ng-model="auth.reg.designation">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+        </select>
+        <input ng-model="auth.reg.email" placeholder="Email">
+        <input type="password" ng-model="auth.reg.password" placeholder="Password">
+        <button ng-click="auth.doRegister()">Register</button>
+
+        <p class="error" ng-if="auth.error">{{auth.error}}</p>
+        <p ng-if="auth.message">{{auth.message}}</p>
+    </div>
+
+    <!-- RECORDS (shown when logged in) -->
+    <div ng-if="app.isLoggedIn()" ng-controller="RecordController as vm">
+        <p>
+            Signed in as <b>{{vm.name()}}</b> ({{vm.role()}})
+            <button ng-click="vm.logout()">Logout</button>
+        </p>
+        <p class="error" ng-if="vm.error">{{vm.error}}</p>
+
+        <!-- Teacher-only: create -->
+        <div class="teacher-create" ng-if="vm.isTeacher()">
+            <input ng-model="vm.newRecord.title" placeholder="Title">
+            <input ng-model="vm.newRecord.description" placeholder="Description">
+            <button class="add-btn" ng-click="vm.add()">Add</button>
+        </div>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th ng-if="vm.isTeacher()">Actions</th>
+            </tr>
+            <tr ng-repeat="r in vm.records">
+                <td>
+                    <span ng-if="!vm.isTeacher()">{{r.title}}</span>
+                    <input ng-if="vm.isTeacher()" ng-model="r.title">
+                </td>
+                <td>
+                    <span ng-if="!vm.isTeacher()">{{r.description}}</span>
+                    <input ng-if="vm.isTeacher()" ng-model="r.description">
+                </td>
+                <td ng-if="vm.isTeacher()">
+                    <button class="edit-btn" ng-click="vm.update(r)">Save</button>
+                    <button class="delete-btn" ng-click="vm.remove(r)">Delete</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
