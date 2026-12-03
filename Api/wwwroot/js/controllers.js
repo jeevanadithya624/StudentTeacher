@@ -14,6 +14,8 @@
             vm.reg = { designation: 'Student' };
             vm.error = null;
             vm.message = null;
+            vm.mode = 'login';
+            vm.showPassword = false;
 
             vm.isLoggedIn = function () { return AuthService.isLoggedIn(); };
 
@@ -41,6 +43,8 @@
             vm.records = [];
             vm.newRecord = {};
             vm.error = null;
+            vm.showAddModal = false;
+            vm.searchText = '';
 
             vm.isLoggedIn = function () { return AuthService.isLoggedIn(); };
             vm.isTeacher = function () { return AuthService.isTeacher(); };
@@ -62,6 +66,7 @@
                 return RecordService.create(vm.newRecord).then(function (created) {
                     vm.records.push(created);
                     vm.newRecord = {};
+                    vm.showAddModal = false;
                 }, function (err) {
                     vm.error = (err.data && err.data.message) || 'Could not add record.';
                 });
